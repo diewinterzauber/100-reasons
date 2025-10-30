@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>100 Reasons I Love You</title>
+  <style>
+body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f7f0ff;
+      padding: 50px;
+    }
+    h1 {
+      color: #6a1b9a;
+    }
+    button {
+      background: #6a1b9a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #reason {
+      margin-top: 30px;
+        margin-bottom: 50px;
+      font-size: 20px;
+      color: #6a1b9a;
+    }
+    input {
+      padding: 5px;
+      font-size: 16px;
+      width: 50px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>100 Reasons I Love You</h1>
+  <p>Roll your d100, then enter your number:</p>
+  <input type="number" id="numberInput" min="1" max="101">
+  <button onclick="showReason()">Show Reason</button>
+  <button onclick="randomReason()">Surprise Me!</button>
+  
+  <div id="reason"></div>
+
+  <p>Happy 100th Monthiversary, Mr. Ellsworth,</p>
+    <p>Feuergeist, Heryuna, Alpha, Pow Pow, My Sun and Stars, King of my Heart, Lord of Bramblehouse.</p> 
+  
+  <p style="margin-top: 40px;">Yours always,</p>
+
+<p>Laralyn Winter Fidget Kitten Ellsworth, Lady of Bramblehouse</p> 
+
+  <script>
+    const reasons = [
+      "Reason 1: You are trustworthy. My earliest memories of you are of trusting you as my friend.",
+      "Reason 2: You are silly with me.",
+      "Reason 3: You can’t read my mind, but you understand when I wish you could and you try.",
+       "Reason 4: I love the way you are willing to try just about anything with me.",
+      "Reason 5: I love your eyes, how they sparkle like ice crystals.",
+      "Reason 6: You are so compassionate and generous. You care about what's happening all over the world and you keep warm clothes in your car to give to people that need them.",
+      "Reason 7: You use idioms I don't, like 'post up'. I don't know why that makes me love you, but it does. We speak the same language, but you're still exotic and interesting to me. ",
+      "Reason 8: You encourage me to be healthy and take care of myself.",
+      "Reason 9: You've always supported my goals and trusted me to support yours.",
+      "Reason 10: Bathroom nighttime teethbrush raves.",
+      "Reason 11: I love your red facial hair. I just think it's awesome.",
+      "Reason 12: I love how much you care about the things you care about. You aren't an apathetic person at all. You are intense and dedicated and don't do things by halves.",
+      "Reason 13: You care about fairness and justice. You aren't trying to take advantage of other people. You don't like it when other people are taken advantage of. You stand up for what's right.",
+      "Reason 14: You are unapologetic about the things you love. You don't try to defend your miniature painting or tabletop gaming or symphonic metal, even though some people don't understand why you like them. You don't care if other people like them. You like what you like regardless of others' opinions. It's very genuine.",
+      "Reason 15: You are an artist who is passionate about his art and is always trying to grow and improve. You are excited to show me your work and new techniques you learn.",
+      "Reason 16: You are a gracious host. You make tea for just about everyone who walks through the doors of Bramblehouse.",
+      "Reason 17: You make me want to live on the edge and be unafraid. You push my boundaries, in a really good way. You stretch my comfort zone. You challenge me.",
+      "Reason 18: You cared enough about our friendship that you asked before kissing me. Yet sometimes you kiss me hard and don't ask first.",
+      "Reason 19: You washed my feet.",
+      "Reason 20: You treat even the little things like they matter. You have an opinion on how to organize our dishwasher (and everyone else's, although you don't usually tell them that). You live with intention.",
+      "Reason 21: Every cup of tea, ever.",
+      "Reason 22: You spoil me, and even when you don't, I know you like to and want to. You make me feel so special and loved.",
+      "Reason 23: You think it's hot when I get myself off.",
+      "Reason 24: You helped me pay off my car with a loan and supported my budget goals and habits when I was getting my financial life in order.",
+      "Reason 25: You said you like listening to me. That was really significant to me.",
+      "Reason 26: Office fantasies, hotel fantasties, shower fantasies, forest fantasies, and all the other fantasies we share.",
+      "Reason 27: I love the way you say 'hey' when you want to calm me down.",
+      "Reason 28: You bring order to the chaos, light to the darkness, and darkness to the too-brightness",
+      "Reason 29: You believe in serving people.",
+      "Reason 30: The way you study my eyes.",
+      "Reason 31: You don't judge me. You accept me, all my quirks and flaws.",
+      "Reason 32: You are the most trustworthy person I know. I believe you when you tell me what you will do or not do. I never feel like you might be telling me a partial truth.",
+      "Reason 33: You are so loyal, and I know that you value loyalty very highly. I know that you are mine, forever, and that I am yours. I know that you are on my side, no matter what. I know that everyone else could let me down and you would not.",
+      "Reason 34: I love the silly songs you make up and sing to me.",
+      "Reason 35: I love all of our inside jokes. I feel like we speak a secret, hilaroius language that only we two understand.",
+      "Reason 36: I love all our rituals, both the little daily ones and the big monthly and annual ones. I feel like our rituals are part of the glue that has made the bond we share so strong.",
+      "Reason 37: You ask me if I want more, and like it when I say yes.",
+      "Reason 38: I can tell you anything.",
+      "Reason 39: When I told you in the kitchen of Charter House 'I hope you kiss me that way until I'm 40, or 50, or 70', you said 'I don't see why that wouldn't be the case.'",
+      "Reason 40: You give me the courage to confront myself, my fears, and my shortcomings.",
+      "Reason 41: During our stressful Hep C scare in 2015, you said 'We'll get through this together.' That was a scary time, but you made it so much less scary. You were my rock.",
+      "Reason 42: You tell me about the books you are reading, and want to hear about mine. I love sharing books with you, reading each other's favorites, and giving each other recommendations.",
+      "Reason 43: Your love of books, and stories in general, is so attractive.",
+      "Reason 44: You texted me in the middle of the afternoon to tell me you were thinking about my black tanktop and red panties with black lace.",
+      "Reason 45: You helped me lose weight and achieve something I had struggled for years to achieve on my own. I feel like you make my goals possible, and without you they are so much harder.",
+      "Reason 46: When I pointed to something called chayote in the grocery store and said 'Let's try that' you grinned and said 'Okay!' I am so glad you are adventurous, both culinarily and in general.",
+      "Reason 47: You are willing to try ballroom dancing with me because it makes me happy.",
+      "Reason 48: Infinite cuddles. I can never get enough of being wrapped up in you and having you wrapped around me. I can never get enough of your skin on mine. I love that I know you feel the same.",
+      "Reason 49: Because you make me coffee.",
+      "Reason 50: Because you always kiss me goodnight.",
+      "Reason 51: You work hard to support our family.",
+      "Reason 52: Your fingernails are ALWAYS clean. Literally always. I don't even understand how you do that. It's not even that important to me, but I like that it's important to you.",
+      "Reason 53: You understand the difference between project messes and mess messes, and you are okay with me taking up space with my projects.",
+      "Reason 54: You tell me 'Good job!' when you know I need to hear that.",
+      "Reason 55: I love your gorgeous handwriting. You write me the most beautiful love letters. Even your to-do lists are art.",
+      "Reason 56: You clean and refill my fountain pens for me, and it feels like you are putting love inside them along with the link.",
+      "Reason 57: I love your sexy voice and your sexy smirks and your sexy smile and your sexy eyes and the way you look at me like you own me and you're going to consume me or ruin me or show me heaven.",
+      "Reason 58: I love the way you can't keep your hands off me and they roam all over my body. They are always finding their wear under my shirt, up my sleeves, into my robe, down my pants, and under my skirt.",
+      "Reason 59: You accept and love my body and make me feel good inside my own skin.",
+      "Reason 60: You gave me my own getting-ready bathroom in our first apartment together, so I could have my own space for all my stuff. That was so thoughtful of you.",
+      "Reason 61: You trust me with your feelings. You are honest about how you are doing.",
+      "Reason 62: You like cute things and you like giving me cute things to have and to wear.",
+      "Reason 63: You tell me when you thing I'm sexy or cute or adorable or pretty",
+      "Reason 64: You don't mind when I tell dirty jokes.",
+      "Reason 65: You let me snuzzle you pretty much whenever I want.",
+      "Reason 66: Sitting in your lap with your arms around me makes me feel so loved and safe.",
+      "Reason 67: I love that you'll be rough with me when I need it, or when you want it that way. That trust between us is sacred.",
+      "Reason 68: You let me braid your hair.",
+      "Reason 69: You got hard the first time you collared me. I was so amazed by that, and honored and flattered. I'll never ever forget that.",
+      "Reason 70: You always put my safety first.",
+      "Reason 71: You came upstairs just to make me tea and kiss me.",
+      "Reason 72: You give me hobbit gifts and half birthday gifts. I feel like you are always coming up with little ways to surprise and delight me and show me you are thinking of me.",
+      "Reason 73: You're a wonderful uncle to Cadence and Kaylee. It's so fun to see you interacting with them and spending time with them. It's so sweet that you and Cadence are PoGo buddies.",
+      "Reason 74: You put a lot of effort into your friendships. You make sure to spend time with the people you care about. I'm always happy when you make plans to hang out with Michael or Marcus or your other male friends, especially. I'm so glad you've got them.",
+      "Reason 75: You encourage me to go see my family and spend time with my friends whenever I need to.",
+      "Reason 76: You took me to my first rave.",
+      "Reason 77: You took me to my first metal show. I like it when you stand behind me and we dance and jump together.",
+      "Reason 78: You look pretty hot in your battle vest.",
+      "Reason 79: You look so good naked. Your body is beautiful.",
+      "Reason 80: You always smell good, and even when you are sweaty and dirty, you still smell like you, and that's my favorite smell.",
+      "Reason 81: I think you're going to look so fine when you're older. I swear you keep getting more handsome.",
+      "Reason 82: You're so loving. I feel like you really understand love. You love so deeply and so whole heartedly. Not just me, either. All the things and all the people you love, it's so clear. ",
+      "Reason 83: You miss me when I'm not in bed with you. You count the sleeps until I return.",
+      "Reason 84: You give me homework.",
+      "Reason 85: You've forgiven me every time I've needed forgiveness. You don't hold my past or my mistakes over my head.",
+      "Reason 86: You let me be an absolute weirdo and hide my head under your shirt.",
+      "Reason 87: You read Faust in German to me and I fell asleep in your lap. Your voice is warm and deep, like summer darkness.",
+      "Reason 88: You called me Sonnenfeuer and admired the way sunlight looked on my bare skin.",
+      "Reason 89: I love your dark side and your honorable nature. You're a good man and a bad boy -- the perfect combination.",
+      "Reason 90: You're my dominant. I'm your submissive. You're my husband. I'm your wife. We're best friends and lovers and so much more. We're so many things to each other, and all of them make my life better, more exciting, more interesting, and more full.",
+      "Reason 91: I love A Calendar for Us. When you set that up and told me about it, it felt like you had joined our lives together in a tangible, practical way. I felt like you had created space for me, for us. From the beginner, your actions have shown me that I'm your priority.",
+      "Reason 92: You like building Lego. Our trip to Legoland is one of my favorite trips ever.",
+      "Reason 93: You like arts and crafts. It's so much fun to sit down with you and create things.",
+      "Reason 94: I know you'll play Scrabble with me if I ask you to.",
+      "Reason 95: You bought me my first washi tapes, and then you bought me some more and snuck them into my washi jar, you tricksy hobbit.",
+      "Reason 96: You asked me to marry you. I will love you forever for that.",
+      "Reason 97: I have never ever felt like you'd leave me. Once you were in this with me, I knew you would stay. You've never given me a reason to worry that you'd get over me or reconsider your options. You've never given me a reason to doubt my choice to be with you. You're like air. You are there, all the time, no matter what.",
+      "Reason 98: You told me that I'm your anam cara, and likewise, you are mine.",
+      "Reason 99: You give me new reasons to love you every day. You run up the stairs two at a time to jump on the couch and cuddle me. I could write one hundred more reasons that you are THE BEST. I absolutely adore you.",
+      "Reason 100: You've celebrated 100 months of marriage with me and you've treated each one like it's special to you. I love you so much. You're my natural 100. 10/10. Would marry again.",
+        "Reason 101: Surprise! There are ALWAYS more reasons I love you. I love you because I know the next 100 months will be just as good and probably better than the first 100. I love you because we have the best origin story. Friends + Marriage Pact + Ren Faire Romance + Kinky Fun. It doesn't get better than that."
+
+    ];
+
+    function showReason() {
+      const num = document.getElementById("numberInput").value;
+      if (num >= 1 && num <= 101) {
+        document.getElementById("reason").innerText = reasons[num - 1];
+      } else {
+        document.getElementById("reason").innerText = "Please enter a number between 1 and 100.";
+      }
+    }
+
+    function randomReason() {
+      const num = Math.floor(Math.random() * 101);
+      document.getElementById("reason").innerText = reasons[num];
+    }
+  </script>
+</body>
+</html>
+
